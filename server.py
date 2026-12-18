@@ -1032,7 +1032,7 @@ class RationPortalHandler(BaseHTTPRequestHandler):
 
 def run_server() -> None:
     port = int(os.environ.get("PORT", "3000"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), RationPortalHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", port), RationPortalHandler)
     print(f"Ration Shop Time Slot Full-Stack Server listening at http://localhost:{port}/ (SMS provider: {get_sms_provider()})")
     try:
         server.serve_forever()

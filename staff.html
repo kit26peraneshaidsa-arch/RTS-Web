@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-font-scale="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official FPS Staff Terminal — Ration Shop Time Slot</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/gov-ui.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <a href="#staff-main" class="skip-link">Skip to Main Content</a>
+
+  <div class="utility-strip no-print">
+    <div class="container utility-inner">
+      <div class="utility-disclaimer">
+        <span>Department of Food, Civil Supplies &amp; Consumer Protection — Official FPS Officer Terminal</span>
+      </div>
+      <div class="utility-controls">
+        <a href="index.html" class="util-btn" style="text-decoration:none;">Return to Citizen Portal</a>
+        <button type="button" id="btn-staff-high-contrast" class="util-btn" aria-pressed="false">High Contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead no-print">
+    <div class="container masthead-top">
+      <div class="brand-lockup">
+        <img src="assets/images/emblem-india.svg" alt="State Emblem of India" class="brand-emblem" width="52" height="64" />
+        <div class="brand-text">
+          <p class="brand-dept">Fair Price Shop Counter Verification System (RBAC Protected)</p>
+          <h1 class="brand-title">FPS Officer Verification Terminal</h1>
+          <span class="brand-slogan">Serving the community, 1 bag at a time.</span>
+        </div>
+      </div>
+
+      <div class="masthead-meta" id="staff-header-meta" hidden>
+        <span id="staff-officer-badge" class="status-badge open"></span>
+        <button type="button" id="btn-staff-logout" class="btn btn-outline btn-sm">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="staff-main" class="main-content container" tabindex="-1">
+
+    <!-- ACCESS GATE: SHOWN ONLY WHEN UNAUTHENTICATED -->
+    <section id="staff-login-section" class="card section-block" style="max-width: 520px; margin-inline: auto;">
+      <h2 style="margin-top:0; color:var(--color-primary);">FPS Officer Authentication</h2>
+      <p class="section-subtitle" style="margin-bottom: 16px;">
+        Authorized Fair Price Shop personnel only. Access is restricted strictly to your assigned shop.
+      </p>
+
+      <div id="staff-login-error" class="alert-banner error" role="alert" hidden></div>
+
+      <form id="form-staff-login" novalidate>
+        <div class="form-field" style="margin-bottom: 14px;">
+          <label for="input-staff-id">Official Staff ID <span class="req-star">*</span></label>
+          <input id="input-staff-id" type="text" class="form-input" autocomplete="username" placeholder="e.g. FPS-STAFF-0412" required />
+        </div>
+
+        <div class="form-field" style="margin-bottom: 18px;">
+          <label for="input-staff-password">Password <span class="req-star">*</span></label>
+          <input id="input-staff-password" type="password" class="form-input" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Authenticate &amp; Open Shop Terminal</button>
+      </form>
+    </section>
+
+    <!-- AUTHENTICATED STAFF DASHBOARD (HIDDEN UNTIL SESSION VERIFIED) -->
+    <section id="staff-dashboard-section" hidden>
+      <div class="alert-banner success no-print" id="staff-shop-banner"></div>
+
+      <!-- Incoming Bookings for Assigned Shop Only -->
+      <article class="card section-block no-print">
+        <div class="section-header">
+          <h2 style="margin:0;">Incoming Bookings — Assigned Shop Queue</h2>
+          <button type="button" id="btn-refresh-bookings" class="btn btn-outline btn-sm">Refresh Queue</button>
+        </div>
+        <div class="gov-table-wrap">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Citizen / Card</th>
+                <th>Date &amp; Slot</th>
+                <th>Status</th>
+                <th>UPI / UTR</th>
+                <th class="num">Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="staff-bookings-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Scanner & Handover Verification -->
+      <div class="grid-2 section-block no-print">
+        <article class="card">
+          <h3>Step 4: Barcode Ticket Scanner &amp; Lookup</h3>
+          <div id="detector-status-banner" class="alert-banner warning" role="status"></div>
+          <div id="staff-scan-error" class="alert-banner error" role="alert" hidden></div>
+
+          <div class="scanner-box">
+            <div class="scanner-media">
+              <video id="staff-scanner-video" muted playsinline hidden></video>
+              <img id="staff-scanner-poster" src="assets/images/barcode-scan.jpg" alt="FPS Officer barcode counter scanning terminal" />
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 12px;">
+              <button type="button" id="btn-start-cam" class="btn btn-primary btn-sm">Start Rear Camera Scan</button>
+              <button type="button" id="btn-stop-cam" class="btn btn-outline btn-sm">Stop Camera</button>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 12px;">
+              <label for="input-upload-ticket">Upload Ticket Barcode Image (PNG/JPG)</label>
+              <input id="input-upload-ticket" type="file" accept="image/*" class="form-input" />
+            </div>
+
+            <form id="form-manual-ticket" class="otp-input-row">
+              <div class="form-field" style="flex:1;">
+                <label for="input-manual-ticket">Enter Ticket ID Manually</label>
+                <input id="input-manual-ticket" type="text" class="form-input" placeholder="RSTS-0412-XXXXXX" style="max-width:none; text-align:left; letter-spacing:normal;" />
+              </div>
+              <button type="submit" class="btn btn-outline">Fetch Ticket</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="card" id="staff-handover-card">
+          <h3>Step 5: Pickup OTP &amp; UPI Handover Confirmation</h3>
+          <p id="staff-no-ticket-msg" class="section-subtitle">Select a booking from the queue or scan/enter a Ticket ID to verify handover.</p>
+
+          <div id="staff-ticket-details" hidden>
+            <div class="alert-banner" id="staff-ticket-summary"></div>
+            <ul id="staff-commodity-list" class="problem-list" style="margin-bottom: 14px;"></ul>
+
+            <figure class="photo-figure" style="margin-bottom: 12px;">
+              <img src="assets/images/upi-payment.jpg" alt="Official BHIM UPI QR code stand" class="ratio-16x9" />
+            </figure>
+
+            <div class="alert-banner warning" id="staff-upi-box">
+              <div><strong>Shop UPI ID:</strong> <code id="staff-shop-upi"></code></div>
+              <div><strong>Payable Total:</strong> <strong id="staff-payable-amount"></strong></div>
+              <div style="margin-top:6px;">
+                <a id="staff-upi-link" href="#" class="btn btn-outline btn-sm">Open UPI Payment App Link</a>
+              </div>
+            </div>
+
+            <div id="staff-handover-error" class="alert-banner error" role="alert" hidden></div>
+            <div id="staff-handover-success" class="alert-banner success" role="status" hidden></div>
+
+            <form id="form-verify-handover" novalidate>
+              <div class="form-field" style="margin-bottom: 12px;">
+                <label for="staff-pickup-otp">Citizen's 6-Digit SMS Pickup OTP <span class="req-star">*</span></label>
+                <input id="staff-pickup-otp" type="text" class="form-input" inputmode="numeric" maxlength="6" placeholder="6-digit OTP from citizen SMS" required />
+              </div>
+
+              <div class="form-field" id="wrap-upi-utr" style="margin-bottom: 14px;">
+                <label for="staff-upi-utr">12-Digit UPI UTR / Reference Number <span class="req-star">*</span></label>
+                <input id="staff-upi-utr" type="text" class="form-input" inputmode="numeric" maxlength="12" placeholder="12-digit UPI UTR" />
+              </div>
+
+              <button type="submit" id="btn-finalize-handover" class="btn btn-green">
+                Verify Pickup OTP &amp; Complete Handover
+              </button>
+            </form>
+          </div>
+        </article>
+      </div>
+
+      <!-- Printable A4 Handover Receipt -->
+      <article id="staff-receipt-card" class="ticket-card section-block" hidden>
+        <div class="print-only-header">
+          <strong>RATION SHOP TIME SLOT — HANDOVER e-RECEIPT</strong>
+          <span>Official Shop Record</span>
+        </div>
+        <h3>Handover Completed — Official e-Receipt</h3>
+        <p id="staff-receipt-text" style="font-weight:700;"></p>
+        <button type="button" id="btn-print-staff-receipt" class="btn btn-primary no-print">Print A4 e-Receipt</button>
+      </article>
+
+      <!-- Live Stock Restock & Shop Open/Close Manager -->
+      <article class="card section-block no-print">
+        <div class="section-header">
+          <h2 style="margin:0;">Shop Stock Restock &amp; Open/Close Control</h2>
+          <label style="display:inline-flex; align-items:center; gap:8px; font-weight:700;">
+            <input type="checkbox" id="chk-shop-open" />
+            <span>Shop Open for Slot Bookings</span>
+          </label>
+        </div>
+
+        <form id="form-stock-update">
+          <div class="gov-table-wrap" style="margin-bottom: 14px;">
+            <table class="gov-table">
+              <thead>
+                <tr>
+                  <th>Commodity</th>
+                  <th>Unit</th>
+                  <th>Last Updated</th>
+                  <th class="num">Available Stock</th>
+                </tr>
+              </thead>
+              <tbody id="staff-stock-tbody"></tbody>
+            </table>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Stock &amp; Shop Status to SQLite</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="portal-footer no-print">
+    <div class="container footer-bottom" style="border-top:0; padding-top:0;">
+      <span>Ration Shop Time Slot — RBAC Officer Terminal</span>
+      <a href="index.html">Citizen Portal</a>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <script type="module" src="js/staff.js"></script>
+</body>
+</html>

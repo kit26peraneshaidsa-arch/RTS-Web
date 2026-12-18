@@ -1,0 +1,104 @@
+/* ==========================================================================
+   DBIM 3.0 & UX4G Design Tokens — Ration Shop Time Slot
+   Breakpoints: 320px (xs) | 480px (sm) | 768px (md) | 1024px (lg) | 1440px (xl)
+   ========================================================================== */
+
+:root {
+  /* DBIM 3.0 Official Sovereign Palette */
+  --color-primary: #1D0A69;          /* Deep Blue: utility strip, primary CTA, footer */
+  --color-primary-hover: #14064C;
+  --color-primary-soft: #EFEBF9;
+
+  --color-green: #198754;            /* Liberty Green: food security & open badges */
+  --color-green-dark: #14532D;       /* Dark Green: high-contrast positive text/headers */
+  --color-green-soft: #E8F5EE;
+
+  --color-bg: #FFFFFF;               /* Inclusive White: main page canvas */
+  --color-surface-alt: #F7F7F7;      /* Light Linen: cards & secondary panels */
+  --color-linen: #EBEAEA;            /* Linen: structured containers & table striping */
+
+  --color-text: #150202;             /* Deep Earthy Brown: >= 4.5:1 WCAG AA body text */
+  --color-text-muted: #4A3E3E;
+  --color-text-inverse: #FFFFFF;
+
+  --color-warning: #FFC107;          /* Warning / Focus ring */
+  --color-warning-text: #4D3800;
+  --color-warning-soft: #FFF8DB;
+
+  --color-error: #DC3545;            /* Error / Lockout */
+  --color-error-dark: #841824;
+  --color-error-soft: #FDECEE;
+
+  --color-link: #0D6EFD;             /* Link Blue */
+  --color-border: #C6C6C6;           /* Standard UI border */
+  --color-border-strong: #8F8F8F;
+
+  /* UX4G Multi-Script Typography */
+  --font-sans: "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari",
+    "Noto Sans Telugu", "Noto Sans Malayalam", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+
+  /* Accessible Type Scale (16px minimum body size) */
+  --font-size-base: 16px;
+  --line-height-base: 1.5;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(21, 2, 2, 0.08);
+  --shadow-md: 0 4px 12px rgba(29, 10, 105, 0.10);
+
+  /* GIGW 3.0 Focus Ring */
+  --focus-ring: 3px solid #FFC107;
+  --focus-offset: 2px;
+}
+
+/* Text Resize Controls (A- / A / A+) — keeps 16px minimum body size */
+html[data-font-scale="sm"] {
+  --font-size-base: 16px;
+}
+
+html[data-font-scale="md"] {
+  --font-size-base: 17px;
+}
+
+html[data-font-scale="lg"] {
+  --font-size-base: 20px;
+}
+
+/* GIGW 3.0 High Contrast Mode */
+html[data-contrast="high"] {
+  --color-primary: #000000;
+  --color-primary-hover: #1A1A1A;
+  --color-primary-soft: #111111;
+
+  --color-green: #008000;
+  --color-green-dark: #00FF88;
+  --color-green-soft: #002211;
+
+  --color-bg: #000000;
+  --color-surface-alt: #0D0D0D;
+  --color-linen: #171717;
+
+  --color-text: #FFFFFF;
+  --color-text-muted: #E5E5E5;
+  --color-text-inverse: #FFFFFF;
+
+  --color-warning: #FFFF00;
+  --color-warning-text: #FFFF00;
+  --color-warning-soft: #262200;
+
+  --color-error: #FF5C6C;
+  --color-error-dark: #FF8A96;
+  --color-error-soft: #2B0006;
+
+  --color-link: #66D9FF;
+  --color-border: #FFFFFF;
+  --color-border-strong: #FFFF00;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}

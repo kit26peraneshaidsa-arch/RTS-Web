@@ -1,0 +1,95 @@
+/* ==========================================================================
+   GIGW 3.0 A4 Print Stylesheet — Barcode Slot Ticket & Handover Receipt
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  /* Hide non-printable portal chrome */
+  .skip-link,
+  .utility-strip,
+  .masthead,
+  .ticker-bar,
+  .no-print,
+  .portal-footer,
+  .modal-backdrop,
+  .toast-container,
+  #view-home,
+  #view-impact,
+  #step-login-card,
+  #step-otp-card,
+  #shop-stock-panel,
+  #slot-picker-panel,
+  #staff-scanner-panel,
+  #staff-bookings-panel,
+  #staff-ledger-panel,
+  .tab-nav,
+  button {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Print either the active Citizen Barcode Ticket or the Staff e-Receipt */
+  body[data-print-target="ticket"] #view-citizen {
+    display: block !important;
+  }
+  body[data-print-target="ticket"] #view-staff {
+    display: none !important;
+  }
+  body[data-print-target="ticket"] #ticket-output-card {
+    display: block !important;
+    border: 2px solid #000000 !important;
+    padding: 16pt !important;
+    page-break-inside: avoid;
+  }
+
+  body[data-print-target="receipt"] #staff-dashboard-section > *:not(#staff-receipt-card) {
+    display: none !important;
+  }
+  body[data-print-target="receipt"] #staff-receipt-card {
+    display: block !important;
+    border: 2px solid #000000 !important;
+    padding: 16pt !important;
+    page-break-inside: avoid;
+  }
+
+  /* Default print fallback when user hits Ctrl+P from Citizen Portal */
+  body:not([data-print-target]) #ticket-output-card:not([hidden]) {
+    display: block !important;
+    border: 2px solid #000000 !important;
+    padding: 16pt !important;
+  }
+
+  canvas.barcode-canvas {
+    max-width: 100% !important;
+    height: auto !important;
+    border: 1px solid #000000 !important;
+  }
+
+  .print-only-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+  }
+}
